@@ -25,6 +25,9 @@ details summary::-webkit-details-marker{display:none}
 .lb-tab{min-height:44px;padding:0 18px;border-radius:8px;border:1px solid #E4E7F0;font:600 15px Inter,sans-serif;cursor:pointer;background:transparent;color:#3A4270}
 .lb-tab[aria-pressed="true"]{background:#0A1241;color:#FFFFFF;border-color:transparent}
 [data-panel][hidden]{display:none}
+.lb-copy{position:absolute;top:10px;right:10px;min-height:32px;padding:0 12px;border-radius:6px;border:1px solid #E4E7F0;background:#FFFFFF;color:#3A4270;font:600 13px Inter,sans-serif;cursor:pointer}
+.lb-copy:hover{border-color:#0A1241;color:#0A1241}
+#start code{font-family:'JetBrains Mono',monospace;font-size:0.92em}
 </style>
 </head>
 <body>
@@ -56,7 +59,7 @@ GitHub</a>
 <div style="flex: 1 1 540px; min-width: 0; display: flex; flex-direction: column; gap: 26px">
 <p style="margin: 0; display: inline-flex; align-self: flex-start; align-items: center; gap: 10px; padding: 6px 14px; border: 1px solid rgba(243,154,43,0.5); border-radius: 999px; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #FFC27A">
 <span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: #F39A2B"></span>
-Open source · Apache-2.0 · Boot 2.7 first, 3.5 next</p>
+2.7.18.1 is out · on Maven Central · Apache-2.0</p>
 <h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(42px, 5.6vw, 72px); line-height: 1.02; letter-spacing: -0.035em">Open source support ended.<br><span style="color: #F39A2B">Your patches don’t have to.</span></h1>
 <p style="margin: 0; font-size: 19px; line-height: 1.6; max-width: 33em; color: #C9CEE8">ltsboot keeps Spring Boot lines patched after their open source support ends: Boot, Framework, Security and the Data modules they bring. Same APIs, same packages. Upgrade on your schedule, not an attacker’s.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 12px; padding-top: 6px">
@@ -71,18 +74,15 @@ Open source · Apache-2.0 · Boot 2.7 first, 3.5 next</p>
 <span aria-hidden="true" style="width: 11px; height: 11px; border-radius: 50%; background: #3A4378"></span>
 <span aria-hidden="true" style="width: 11px; height: 11px; border-radius: 50%; background: #3A4378"></span>
 <span aria-hidden="true" style="width: 11px; height: 11px; border-radius: 50%; background: #3A4378"></span>
-<span style="margin-left: 10px; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #AEB6DA">pom.xml — the whole migration</span>
+<span style="margin-left: 10px; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #AEB6DA">pom.xml — with an internal Nexus, the whole migration</span>
 </div>
 <div style="padding: 18px 0; font-family: 'JetBrains Mono', monospace; font-size: 13.5px; line-height: 1.75; overflow-x: auto">
-<div style="padding: 0 20px; color: #8D96C4; white-space: pre">  &lt;parent&gt;…spring-boot-starter-parent 2.7.18…&lt;/parent&gt;</div>
-<div style="padding: 0 20px; color: #8D96C4; white-space: pre">  &lt;dependencyManagement&gt;&lt;dependencies&gt;</div>
-<div style="padding: 0 20px; background: rgba(243,154,43,0.12); color: #FFD9A8; white-space: pre">+   &lt;dependency&gt;</div>
-<div style="padding: 0 20px; background: rgba(243,154,43,0.12); color: #FFD9A8; white-space: pre">+     &lt;groupId&gt;io.github.ltsboot&lt;/groupId&gt;</div>
-<div style="padding: 0 20px; background: rgba(243,154,43,0.12); color: #FFD9A8; white-space: pre">+     &lt;artifactId&gt;lts-dependencies&lt;/artifactId&gt;</div>
-<div style="padding: 0 20px; background: rgba(243,154,43,0.12); color: #FFD9A8; white-space: pre">+     &lt;version&gt;2.7.18.1&lt;/version&gt;</div>
-<div style="padding: 0 20px; background: rgba(243,154,43,0.12); color: #FFD9A8; white-space: pre">+     &lt;type&gt;pom&lt;/type&gt;&lt;scope&gt;import&lt;/scope&gt;</div>
-<div style="padding: 0 20px; background: rgba(243,154,43,0.12); color: #FFD9A8; white-space: pre">+   &lt;/dependency&gt;</div>
-<div style="padding: 0 20px; color: #8D96C4; white-space: pre">  &lt;/dependencies&gt;&lt;/dependencyManagement&gt;</div>
+<div style="padding: 0 20px; color: #8D96C4; white-space: pre">  &lt;parent&gt;</div>
+<div style="padding: 0 20px; color: #8D96C4; white-space: pre">    &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;</div>
+<div style="padding: 0 20px; color: #8D96C4; white-space: pre">    &lt;artifactId&gt;spring-boot-starter-parent&lt;/artifactId&gt;</div>
+<div style="padding: 0 20px; color: #FFB4AE; white-space: pre">-   &lt;version&gt;2.7.18&lt;/version&gt;</div>
+<div style="padding: 0 20px; background: rgba(243,154,43,0.12); color: #FFD9A8; white-space: pre">+   &lt;version&gt;2.7.18.1&lt;/version&gt;</div>
+<div style="padding: 0 20px; color: #8D96C4; white-space: pre">  &lt;/parent&gt;</div>
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: 8px 20px; padding: 14px 20px; border-top: 1px solid #26306A; font-family: 'JetBrains Mono', monospace; font-size: 12.5px; color: #AEB6DA">
 <span>0 imports changed</span><span>0 lines of code</span><span>same APIs</span>
@@ -166,16 +166,17 @@ Open source · Apache-2.0 · Boot 2.7 first, 3.5 next</p>
 <div style="background: #FFFFFF; border: 1px solid #E4E7F0; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column">
 <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 24px 28px; border-bottom: 1px solid #E4E7F0">
 <h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 28px">Boot 2.7</h3>
-<span style="padding: 4px 12px; border-radius: 999px; background: #FFF1DE; color: #8A4A05; font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 600">First release coming soon</span>
+<span style="padding: 4px 12px; border-radius: 999px; background: #E3F5EA; color: #11643A; font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 600">2.7.18.1 · released</span>
 </div>
 <div style="padding: 8px 28px 24px; overflow-x: auto">
 <table style="width: 100%; border-collapse: collapse; font-size: 15px">
 <thead><tr style="text-align: left; color: #5A6290; font-size: 13px"><th scope="col" style="padding: 12px 0; font-weight: 600">Project</th><th scope="col" style="padding: 12px 0; font-weight: 600">OSS base</th><th scope="col" style="padding: 12px 0; font-weight: 600">ltsboot</th></tr></thead>
 <tbody style="font-family: 'JetBrains Mono', monospace">
-<tr style="border-top: 1px solid #EEF0F5"><td style="padding: 10px 0; font-family: Inter, sans-serif">Boot</td><td style="padding: 10px 0">2.7.18</td><td style="padding: 10px 0; color: #B45F06; font-weight: 600">2.7.18.x</td></tr>
-<tr style="border-top: 1px solid #EEF0F5"><td style="padding: 10px 0; font-family: Inter, sans-serif">Framework</td><td style="padding: 10px 0">5.3.39</td><td style="padding: 10px 0; color: #B45F06; font-weight: 600">5.3.39.x</td></tr>
-<tr style="border-top: 1px solid #EEF0F5"><td style="padding: 10px 0; font-family: Inter, sans-serif">Security</td><td style="padding: 10px 0">5.7.14</td><td style="padding: 10px 0; color: #B45F06; font-weight: 600">5.7.14.x</td></tr>
-<tr style="border-top: 1px solid #EEF0F5"><td style="padding: 10px 0; font-family: Inter, sans-serif">Data Commons, KeyValue, REST</td><td style="padding: 10px 0">2.7.18 / 3.7.18</td><td style="padding: 10px 0; color: #B45F06; font-weight: 600">.x</td></tr>
+<tr style="border-top: 1px solid #EEF0F5"><td style="padding: 10px 0; font-family: Inter, sans-serif">Boot</td><td style="padding: 10px 0">2.7.18</td><td style="padding: 10px 0; color: #B45F06; font-weight: 600">2.7.18.1</td></tr>
+<tr style="border-top: 1px solid #EEF0F5"><td style="padding: 10px 0; font-family: Inter, sans-serif">Framework</td><td style="padding: 10px 0">5.3.39</td><td style="padding: 10px 0; color: #B45F06; font-weight: 600">5.3.39.1</td></tr>
+<tr style="border-top: 1px solid #EEF0F5"><td style="padding: 10px 0; font-family: Inter, sans-serif">Security</td><td style="padding: 10px 0">5.7.14</td><td style="padding: 10px 0; color: #B45F06; font-weight: 600">5.7.14.1</td></tr>
+<tr style="border-top: 1px solid #EEF0F5"><td style="padding: 10px 0; font-family: Inter, sans-serif">Kafka</td><td style="padding: 10px 0">2.8.11</td><td style="padding: 10px 0; color: #B45F06; font-weight: 600">2.8.11.1</td></tr>
+<tr style="border-top: 1px solid #EEF0F5"><td style="padding: 10px 0; font-family: Inter, sans-serif">Data Commons, KeyValue, REST</td><td style="padding: 10px 0">2.7.18 / 3.7.18</td><td style="padding: 10px 0; color: #5A6290">next: 2.7.18.2</td></tr>
 </tbody>
 </table>
 </div>
@@ -193,7 +194,7 @@ Open source · Apache-2.0 · Boot 2.7 first, 3.5 next</p>
 <div style="margin-top: auto; display: flex; flex-wrap: wrap; gap: 8px 20px; padding: 16px 28px; background: #FAFBFD; border-top: 1px solid #E4E7F0; font-size: 14px; color: #3A4270"><span>Java 17+</span><span>jakarta.*</span></div>
 </div>
 </div>
-<p style="margin: 0; font-size: 14px; color: #3A4270">Published under <code style="font-family: 'JetBrains Mono', monospace">io.github.ltsboot</code> on Maven Central, signed.</p>
+<p style="margin: 0; font-size: 14px; color: #3A4270">Published under <code style="font-family: 'JetBrains Mono', monospace">io.github.ltsboot</code> on <a href="https://central.sonatype.com/namespace/io.github.ltsboot">Maven Central</a>, signed with key <code style="font-family: 'JetBrains Mono', monospace">529B 4574 049F 2E63 3368 C41B 8F2B 9483 7CC4 06D7</code>. Source and changelogs: <a href="https://github.com/ltsboot/framework">framework</a> · <a href="https://github.com/ltsboot/security">security</a> · <a href="https://github.com/ltsboot/boot">boot</a> · <a href="https://github.com/ltsboot/kafka">kafka</a> · <a href="https://github.com/ltsboot/bom">bom</a>.</p>
 </div>
 </section>
 
@@ -202,53 +203,139 @@ Open source · Apache-2.0 · Boot 2.7 first, 3.5 next</p>
 <div style="flex: 1 1 360px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
 <p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.08em; color: #B45F06">GET STARTED</p>
 <h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: clamp(32px, 3.6vw, 46px); line-height: 1.08; letter-spacing: -0.025em">Drop it in. Build as usual.</h2>
-<p style="margin: 0; font-size: 18px; color: #3A4270">The BOM pins the patched Spring artifacts and the fixed third-party versions. Gradle builds use the substitution plugin, which swaps the originals for the patched ones.</p>
-<div style="display: flex; flex-direction: column; gap: 10px; padding-top: 6px">
-<div style="display: flex; gap: 12px; align-items: baseline"><span style="font-family: 'JetBrains Mono', monospace; font-weight: 600; color: #B45F06">01</span><span>Pick your line and add the BOM or the plugin</span></div>
-<div style="display: flex; gap: 12px; align-items: baseline"><span style="font-family: 'JetBrains Mono', monospace; font-weight: 600; color: #B45F06">02</span><span>Run your tests: nothing else changes</span></div>
-<div style="display: flex; gap: 12px; align-items: baseline"><span style="font-family: 'JetBrains Mono', monospace; font-weight: 600; color: #B45F06">03</span><span>Bump the fourth number for each patch release</span></div>
+<p style="margin: 0; font-size: 18px; color: #3A4270">Pick the route that matches your setup. Your code and imports stay the same in all of them.</p>
+<div style="display: flex; flex-direction: column; gap: 12px; padding-top: 6px">
+<div style="display: flex; gap: 12px; align-items: baseline"><span style="font-family: 'JetBrains Mono', monospace; font-weight: 600; color: #B45F06">01</span><span><strong>Internal Nexus</strong> (recommended for companies): republish once, then change only the version, in Maven and Gradle.</span></div>
+<div style="display: flex; gap: 12px; align-items: baseline"><span style="font-family: 'JetBrains Mono', monospace; font-weight: 600; color: #B45F06">02</span><span><strong>Maven Central</strong>: swap the groupIds to <code style="font-family: 'JetBrains Mono', monospace">io.github.ltsboot.*</code>, no infrastructure.</span></div>
+<div style="display: flex; gap: 12px; align-items: baseline"><span style="font-family: 'JetBrains Mono', monospace; font-weight: 600; color: #B45F06">03</span><span>Run your tests. Then confirm the versions at runtime: <code style="font-family: 'JetBrains Mono', monospace">SpringVersion.getVersion()</code> returns <code style="font-family: 'JetBrains Mono', monospace">5.3.39.1</code>.</span></div>
+</div>
+<div style="margin-top: 8px; padding: 18px 20px; border: 1px solid #F3C98F; background: #FFF8EE; border-radius: 12px; display: flex; flex-direction: column; gap: 8px; font-size: 14.5px; color: #3A2A10">
+<strong style="font-family: 'Space Grotesk', sans-serif; font-size: 16px">Before you switch (2.7.18.1)</strong>
+<span><strong>Thymeleaf</strong> cannot parse four-part Spring versions: Thymeleaf applications do not run on ltsboot yet.</span>
+<span><strong>Maven Central route:</strong> use the original <code style="font-family: 'JetBrains Mono', monospace">spring-boot-maven-plugin</code> 2.7.18; the relocated plugin under <code style="font-family: 'JetBrains Mono', monospace">io.github.ltsboot.boot</code> is fixed in 2.7.18.2. The Nexus route is not affected.</span>
+<span><strong>Not fixed by default:</strong> 143 CVEs in optional libraries, each with a documented <a href="https://github.com/ltsboot/bom/tree/main/docs/mitigations">mitigation</a>. Spring Data fixes ship in 2.7.18.2.</span>
 </div>
 </div>
-<div style="flex: 1 1 560px; min-width: 0; background: #FFFFFF; border: 1px solid #E4E7F0; border-radius: 16px; overflow: hidden; box-shadow: 0 20px 50px rgba(10,18,65,0.08)">
-<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; padding: 10px; border-bottom: 1px solid #E4E7F0; background: #FAFBFD">
-<div role="group" aria-label="Spring Boot line" style="display: flex; gap: 4px">
-<button type="button" class="lb-tab" data-line="2.7">Boot 2.7</button>
-<button type="button" class="lb-tab" data-line="3.5">Boot 3.5</button>
+<div style="flex: 1 1 600px; min-width: 0; background: #FFFFFF; border: 1px solid #E4E7F0; border-radius: 16px; overflow: hidden; box-shadow: 0 20px 50px rgba(10,18,65,0.08)">
+<div role="group" aria-label="Route" style="display: flex; flex-wrap: wrap; gap: 4px; padding: 10px; border-bottom: 1px solid #E4E7F0; background: #FAFBFD">
+<button type="button" class="lb-tab" data-route="nexus">Internal Nexus</button>
+<button type="button" class="lb-tab" data-route="gradle">Gradle</button>
+<button type="button" class="lb-tab" data-route="central">Maven Central</button>
+<button type="button" class="lb-tab" data-route="bom">Libraries only</button>
 </div>
-<div role="group" aria-label="Build tool" style="display: flex; gap: 4px">
-<button type="button" class="lb-tab" data-tool="maven">Maven</button>
-<button type="button" class="lb-tab" data-tool="gradle">Gradle</button>
+<div data-panel="nexus">
+<p style="margin: 0; padding: 20px 24px 0; font-size: 14px; color: #3A4270"><strong>Step 1, once per release:</strong> republish ltsboot to your Nexus or Artifactory under the original coordinates. Needs Docker.</p>
+<div style="position: relative">
+<button type="button" class="lb-copy" aria-label="Copy relocator commands">Copy</button>
+<pre style="margin: 0; padding: 24px 24px 24px; overflow-x: auto; font-family: 'JetBrains Mono', monospace; font-size: 13.5px; line-height: 1.7; color: #0A1241"><code>git clone https://github.com/ltsboot/relocator.git &amp;&amp; cd relocator
+
+# 1. download the 124 ltsboot 2.7.18.1 artifacts from Maven Central
+./relocator.sh fetch --gav-file /opt/lts-relocator/releases/2.7.18.1.txt --dest /work/in
+
+# 2. rewrite them to the original org.springframework* coordinates
+./relocator.sh relocate --source /work/in --dest /work/out
+
+# 3. upload to your release repository
+LTS_DEPLOY_USER=deployer LTS_DEPLOY_PASSWORD=secret \
+  ./relocator.sh deploy --repo-dir /work/out \
+  --url https://nexus.example.com/repository/maven-releases</code></pre>
 </div>
+<p style="margin: 0; padding: 4px 24px 0; font-size: 14px; color: #3A4270"><strong>Step 2, in each application:</strong> change the version. Nothing else.</p>
+<div style="position: relative">
+<button type="button" class="lb-copy" aria-label="Copy Maven parent">Copy</button>
+<pre style="margin: 0; padding: 24px 24px 24px; overflow-x: auto; font-family: 'JetBrains Mono', monospace; font-size: 13.5px; line-height: 1.7; color: #0A1241"><code>&lt;parent&gt;
+  &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
+  &lt;artifactId&gt;spring-boot-starter-parent&lt;/artifactId&gt;
+  &lt;version&gt;2.7.18.1&lt;/version&gt;
+&lt;/parent&gt;
+
+&lt;properties&gt;
+  &lt;!-- only if you use Spring for Apache Kafka --&gt;
+  &lt;spring-kafka.version&gt;2.8.11.1&lt;/spring-kafka.version&gt;
+&lt;/properties&gt;</code></pre>
 </div>
-<div data-panel="maven27">
-<pre style="margin: 0; padding: 24px; overflow-x: auto; font-family: 'JetBrains Mono', monospace; font-size: 14px; line-height: 1.75; color: #0A1241">&lt;dependencyManagement&gt;
-  &lt;dependencies&gt;
-    &lt;dependency&gt;
-      &lt;groupId&gt;io.github.ltsboot&lt;/groupId&gt;
-      &lt;artifactId&gt;lts-dependencies&lt;/artifactId&gt;
-      &lt;version&gt;2.7.18.1&lt;/version&gt;
-      &lt;type&gt;pom&lt;/type&gt;
-      &lt;scope&gt;import&lt;/scope&gt;
-    &lt;/dependency&gt;
-  &lt;/dependencies&gt;
-&lt;/dependencyManagement&gt;</pre>
+<p style="margin: 0; padding: 0 24px 20px; font-size: 14px; color: #3A4270">Gradle: <code>id 'org.springframework.boot' version '2.7.18.1'</code>, with your Nexus in <code>pluginManagement</code> and <code>repositories</code> (see the Gradle tab).</p>
 </div>
-<div data-panel="gradle27">
-<pre style="margin: 0; padding: 24px; overflow-x: auto; font-family: 'JetBrains Mono', monospace; font-size: 14px; line-height: 1.75; color: #0A1241">plugins {
-    id 'org.springframework.boot' version '2.7.18'
-    id 'io.github.ltsboot.substitution' version '&lt;latest&gt;'
+<div data-panel="gradle">
+<div style="position: relative">
+<button type="button" class="lb-copy" aria-label="Copy Gradle build">Copy</button>
+<pre style="margin: 0; padding: 24px 24px 24px; overflow-x: auto; font-family: 'JetBrains Mono', monospace; font-size: 13.5px; line-height: 1.7; color: #0A1241"><code>// settings.gradle
+pluginManagement {
+    repositories {
+        maven { url 'https://nexus.example.com/repository/maven-public' }
+        gradlePluginPortal()
+    }
 }
 
-ltsboot {
-    version = '2.7.18.1'
-}</pre>
+// build.gradle
+plugins {
+    id 'java'
+    id 'org.springframework.boot' version '2.7.18.1'
+    id 'io.spring.dependency-management' version '1.0.15.RELEASE'
+}
+repositories {
+    maven { url 'https://nexus.example.com/repository/maven-public' }
+}
+// only if you use Spring for Apache Kafka
+ext['spring-kafka.version'] = '2.8.11.1'</code></pre>
 </div>
-<div data-panel="is35">
-<div style="padding: 40px 28px; display: flex; flex-direction: column; gap: 12px; align-items: flex-start">
-<p style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 600">Boot 3.5 is planned.</p>
-<p style="margin: 0; color: #3A4270">The coordinates will follow the same pattern (<code style="font-family: 'JetBrains Mono', monospace">3.5.x.N</code>). Watch the GitHub organisation to hear when the first release is out.</p>
-<a href="https://github.com/ltsboot" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border-radius: 8px; border: 1.5px solid #0A1241; font-weight: 600; text-decoration: none">Watch on GitHub</a>
+<p style="margin: 0; padding: 0 24px 20px; font-size: 14px; color: #3A4270">Needs the artifacts in your Nexus first (Internal Nexus tab, step 1). The Boot Gradle plugin resolves from it under the original plugin id.</p>
 </div>
+<div data-panel="central">
+<div style="position: relative">
+<button type="button" class="lb-copy" aria-label="Copy Maven pom">Copy</button>
+<pre style="margin: 0; padding: 24px 24px 24px; overflow-x: auto; font-family: 'JetBrains Mono', monospace; font-size: 13.5px; line-height: 1.7; color: #0A1241"><code>&lt;parent&gt;
+  &lt;groupId&gt;io.github.ltsboot.boot&lt;/groupId&gt;
+  &lt;artifactId&gt;spring-boot-starter-parent&lt;/artifactId&gt;
+  &lt;version&gt;2.7.18.1&lt;/version&gt;
+  &lt;relativePath/&gt;
+&lt;/parent&gt;
+
+&lt;dependencies&gt;
+  &lt;!-- same starters, new groupId; imports in your code do not change --&gt;
+  &lt;dependency&gt;
+    &lt;groupId&gt;io.github.ltsboot.boot&lt;/groupId&gt;
+    &lt;artifactId&gt;spring-boot-starter-web&lt;/artifactId&gt;
+  &lt;/dependency&gt;
+  &lt;dependency&gt;
+    &lt;groupId&gt;io.github.ltsboot.boot&lt;/groupId&gt;
+    &lt;artifactId&gt;spring-boot-starter-test&lt;/artifactId&gt;
+    &lt;scope&gt;test&lt;/scope&gt;
+  &lt;/dependency&gt;
+&lt;/dependencies&gt;
+
+&lt;build&gt;
+  &lt;plugins&gt;
+    &lt;!-- 2.7.18.1: keep the original Maven plugin (see the notes) --&gt;
+    &lt;plugin&gt;
+      &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
+      &lt;artifactId&gt;spring-boot-maven-plugin&lt;/artifactId&gt;
+      &lt;version&gt;2.7.18&lt;/version&gt;
+      &lt;executions&gt;
+        &lt;execution&gt;&lt;goals&gt;&lt;goal&gt;repackage&lt;/goal&gt;&lt;/goals&gt;&lt;/execution&gt;
+      &lt;/executions&gt;
+    &lt;/plugin&gt;
+  &lt;/plugins&gt;
+&lt;/build&gt;</code></pre>
+</div>
+<p style="margin: 0; padding: 0 24px 6px; font-size: 14px; color: #3A4270">Then check that nothing still pulls the original Spring artifacts; the output must list no <code>org.springframework</code> node:</p>
+<div style="position: relative">
+<button type="button" class="lb-copy" aria-label="Copy dependency check command">Copy</button>
+<pre style="margin: 0; padding: 24px 24px 24px; overflow-x: auto; font-family: 'JetBrains Mono', monospace; font-size: 13.5px; line-height: 1.7; color: #0A1241"><code>mvn dependency:tree -Dincludes=org.springframework,org.springframework.boot,org.springframework.security</code></pre>
+</div>
+<p style="margin: 0; padding: 0 24px 20px; font-size: 14px; color: #3A4270">A third-party library that depends on <code>org.springframework*</code> needs an <code>&lt;exclusion&gt;</code> for those groups. With an internal Nexus none of this is needed.</p>
+</div>
+<div data-panel="bom">
+<div style="position: relative">
+<button type="button" class="lb-copy" aria-label="Copy lts-starter-parent">Copy</button>
+<pre style="margin: 0; padding: 24px 24px 24px; overflow-x: auto; font-family: 'JetBrains Mono', monospace; font-size: 13.5px; line-height: 1.7; color: #0A1241"><code>&lt;parent&gt;
+  &lt;groupId&gt;io.github.ltsboot&lt;/groupId&gt;
+  &lt;artifactId&gt;lts-starter-parent&lt;/artifactId&gt;
+  &lt;version&gt;2.7.18.1&lt;/version&gt;
+  &lt;relativePath/&gt;
+&lt;/parent&gt;</code></pre>
+</div>
+<p style="margin: 0; padding: 0 24px 20px; font-size: 14px; color: #3A4270">Keeps Boot 2.7.18 but moves its third-party libraries (Tomcat, Jackson, Netty, Kafka clients, …) and Spring to patched versions. It does not include the ltsboot Spring fixes; using it together with the forks in one build comes with 2.7.18.2.</p>
 </div>
 </div>
 </div>
@@ -315,7 +402,7 @@ ltsboot {
 </details>
 <details style="border-bottom: 1px solid #E4E7F0; padding: 22px 0">
 <summary style="font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 600">Do I have to change my code or imports?</summary>
-<p style="margin: 12px 0 0; color: #3A4270">No. Package names and APIs are unchanged. You change build coordinates only, through the BOM or the Gradle plugin.</p>
+<p style="margin: 12px 0 0; color: #3A4270">No. Package names and APIs are unchanged. With an internal Nexus or Artifactory you change only version numbers; straight from Maven Central you change the groupIds to <code style="font-family: 'JetBrains Mono', monospace">io.github.ltsboot.*</code>. See <a href="#start">Get started</a>.</p>
 </details>
 <details style="border-bottom: 1px solid #E4E7F0; padding: 22px 0">
 <summary style="font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 600">Which Java versions are supported?</summary>
@@ -328,6 +415,14 @@ ltsboot {
 <details style="border-bottom: 1px solid #E4E7F0; padding: 22px 0">
 <summary style="font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 600">Is it a replacement for upgrading?</summary>
 <p style="margin: 12px 0 0; color: #3A4270">No. It buys you time to plan the upgrade while staying patched.</p>
+</details>
+<details style="border-bottom: 1px solid #E4E7F0; padding: 22px 0">
+<summary style="font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 600">How do I know my application is running ltsboot?</summary>
+<p style="margin: 12px 0 0; color: #3A4270"><code style="font-family: 'JetBrains Mono', monospace">mvn dependency:tree</code> or <code style="font-family: 'JetBrains Mono', monospace">gradle dependencies</code> shows the four-part versions (5.3.39.1, 5.7.14.1, 2.7.18.1), and at runtime <code style="font-family: 'JetBrains Mono', monospace">SpringVersion.getVersion()</code> and <code style="font-family: 'JetBrains Mono', monospace">SpringBootVersion.getVersion()</code> return them too.</p>
+</details>
+<details style="border-bottom: 1px solid #E4E7F0; padding: 22px 0">
+<summary style="font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 600">My scanner still reports CVEs. Why?</summary>
+<p style="margin: 12px 0 0; color: #3A4270">Scanners match the base version (5.3.39) and do not know the fourth number carries the fix; each fix is listed with its CVE in the fork's CHANGES.md. Optional libraries without a compatible fix have a documented <a href="https://github.com/ltsboot/bom/tree/main/docs/mitigations">mitigation</a> instead.</p>
 </details>
 <details style="border-bottom: 1px solid #E4E7F0; padding: 22px 0">
 <summary style="font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 600">How much does it cost?</summary>
@@ -372,18 +467,20 @@ ltsboot {
 </div>
 <script>
 (function () {
-  var state = { line: '2.7', tool: 'maven' };
+  var route = 'nexus';
   function render() {
-    document.querySelectorAll('[data-line]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.line === state.line)); });
-    document.querySelectorAll('[data-tool]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.tool === state.tool)); });
-    var p = { maven27: state.line === '2.7' && state.tool === 'maven', gradle27: state.line === '2.7' && state.tool === 'gradle', is35: state.line === '3.5' };
-    document.querySelectorAll('[data-panel]').forEach(function (el) { el.hidden = !p[el.dataset.panel]; });
+    document.querySelectorAll('[data-route]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.route === route)); });
+    document.querySelectorAll('[data-panel]').forEach(function (el) { el.hidden = el.dataset.panel !== route; });
   }
   document.addEventListener('click', function (e) {
-    var b = e.target.closest('[data-line],[data-tool]');
-    if (!b) return;
-    if (b.dataset.line) state.line = b.dataset.line; else state.tool = b.dataset.tool;
-    render();
+    var t = e.target.closest('[data-route]');
+    if (t) { route = t.dataset.route; render(); return; }
+    var c = e.target.closest('.lb-copy');
+    if (!c) return;
+    var text = c.parentElement.querySelector('code').textContent;
+    var done = function () { c.textContent = 'Copied'; setTimeout(function () { c.textContent = 'Copy'; }, 1600); };
+    if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(text).then(done, function () {}); }
+    else { var a = document.createElement('textarea'); a.value = text; document.body.appendChild(a); a.select(); try { document.execCommand('copy'); done(); } catch (x) {} a.remove(); }
   });
   render();
 })();
